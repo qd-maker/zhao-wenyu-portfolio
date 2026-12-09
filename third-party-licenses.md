@@ -53,8 +53,6 @@ SOFTWARE.
 
 ## @react-three/fiber - 9.7.0 (MIT)
 
-## gsap - 3.15.0 (Standard 'no charge' license: https://gsap.com/standard-license.)
-
 ## its-fine - 2.0.0 (MIT)
 
 MIT License
