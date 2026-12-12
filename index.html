@@ -1,55 +1,31 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/zhao-wenyu-portfolio/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f7fa" />
-    <title>赵闻雨｜品牌策划与内容运营作品集</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Ultra&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Archivo+Black&family=Alfa+Slab+One&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <!--
-      资源请求失败报告（整改方案 §4.3）：
-      资源类 error 事件不冒泡，只能在捕获阶段拿到。这段脚本必须排在下面的
-      preload 之前，才能保证 404 的预加载也被点名。
-    -->
-    <script>
-      window.addEventListener(
-        'error',
-        function (e) {
-          var t = e.target
-          if (!t || t === window) return
-          var url = t.href || t.currentSrc || t.src
-          if (!url) return
-          if (t.tagName === 'LINK' && t.rel === 'preload') {
-            console.error('[preload] 预加载失败，检查 assetManifest 与 index.html 是否漂移：', url)
-          } else if (t.tagName === 'LINK' || t.tagName === 'IMG' || t.tagName === 'SCRIPT') {
-            console.error('[asset] 资源请求失败：', url)
-          }
-        },
-        true,
-      )
-    </script>
-
-    <!--
-      首屏关键预加载。**唯一事实来源是 src/experience/assetManifest.ts 里
-      preload: true 的条目**，两边必须一一对应；开发模式下
-      auditPreloadLinks() 会校验漂移，并确认 URL 真的返回 image/*
-      而不是被 SPA fallback 用 HTML 冒充 200。
-    -->
-    <link rel="preload" as="image" type="image/webp" href="/zhao-wenyu-portfolio/assets/obj/posterwall-locker.webp" />
-    <link rel="preload" as="image" type="image/webp" href="/zhao-wenyu-portfolio/assets/obj/findaword2-locker.webp" />
-    <link rel="preload" as="image" type="image/webp" href="/zhao-wenyu-portfolio/assets/obj2/polaroids-locker.webp" />
-    <link rel="preload" as="image" type="image/webp" href="/zhao-wenyu-portfolio/assets/obj2/doorDecals-locker.webp" />
-    <script type="module" crossorigin src="/zhao-wenyu-portfolio/assets/index-DW23vhcg.js"></script>
-    <link rel="stylesheet" crossorigin href="/zhao-wenyu-portfolio/assets/index-bcCVfIi4.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赵闻雨 Wenyu Zhao — 品牌策划与内容运营作品集</title>
+<meta name="description" content="南京财经大学广告学赵闻雨的个人作品集，收录系列平面广告、商业摄影与校园运营实践。">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='orangered'/%3E%3C/svg%3E"></head>
+<body id="top">
+<header class="wrap"><a href="#top" class="logo" aria-label="赵闻雨 首页">WZ<span>.</span></a>
+<nav><a href="#works">精选作品</a><a href="#about">关于我</a><a href="#contact">联系我</a></nav>
+<a class="dl" href="Zhao-Wenyu.pdf" download="赵闻雨-求职简历.pdf">下载简历 <svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></header>
+<main>
+<section class="hero wrap">
+<div class="intro"><div class="eyebrow"><i></i> PORTFOLIO &nbsp; / &nbsp; 2026</div>
+<h1>WENYU<br>ZHAO<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70"/></svg></h1>
+<div class="name"><b>赵闻雨</b><span>品牌策划 / 内容运营</span></div>
+<p>南京财经大学 · 广告学本科</p>
+<a class="cta" href="#works">浏览作品 <span>↓</span></a></div>
+<div class="showcase"><div id="deck"></div><div class="controls">
+<button id="prev" aria-label="上一组作品">←</button><span id="count" aria-live="polite"></span><button id="forward" aria-label="下一组作品">→</button></div></div>
+</section>
+<section id="works" class="wrap section"><div class="sectionHead"><h2>精选作品<sup id="total"></sup></h2><div id="filters"></div></div><div id="grid"></div></section>
+<section class="wrap section" id="about"><div class="bio"><div><div class="eyebrow"><i></i> ABOUT ME</div><h2>你好，我是赵闻雨。</h2>
+<p>我喜欢观察人们在生活里做的小动作。比如吃饭前先举起手机，或是看书累了，把目光从纸上移开。我的广告创意，常常从这些瞬间开始。</p><p>我在南京财经大学读广告学，也在学院分团委做活动策划和内容运营。从写一篇新闻稿到协调 21 名团支书，我有机会把想法带到真实的活动现场。</p></div>
+<div class="facts"><b>4 <small>/ 47</small><em>专业排名 · GPA 3.45</em></b><b>21<em>对接团支书</em></b><b>100+<em>活动参与人数</em></b><b>12<em>独立设计画册页数</em></b></div></div>
+<div id="cv"></div></section></main>
+<footer id="contact"><div class="wrap"><div class="eyebrow">CONTACT &nbsp; / &nbsp; 南京</div><h2>期待与你合作。</h2>
+<p>品牌策划 / 内容运营实习生</p><p>2027.01.06 可到岗　·　每周 7 天　·　连续 2 个月</p>
+<div class="email"><a href="mailto:2507193577@qq.com">2507193577@qq.com ↗</a><button id="copy">复制邮箱</button></div>
+<div class="bottom">© 2026 WENYU ZHAO<a href="#top">返回顶部 ↑</a></div></div></footer>
+<dialog id="detail"><div class="bar wrap"><button id="close">←　返回作品</button><button id="next">下一个项目　→</button></div><article class="wrap"></article></dialog>
+<dialog id="zoom" aria-label="作品大图"><button id="exit" aria-label="关闭大图">×</button><button id="left" aria-label="上一张">←</button><img alt=""><button id="right" aria-label="下一张">→</button><div id="pos"></div></dialog>
+<script src="app.js"></script></body></html>
